@@ -76,9 +76,9 @@ function headTags(p, html) {
 }
 
 function nav(cur) {
-  const items = PAGES.map((p, i) => p.status === 'live'
+  const items = PAGES.map((p, i) => (p.group ? `<li class="series-group" aria-hidden="true">${esc(p.group)}</li>` : '') + (p.status === 'live'
     ? `<li><a href="${p.file}"${i === cur ? ' aria-current="page"' : ''}><span class="n">${label(i)}</span>${esc(p.short)}</a></li>`
-    : `<li><span class="planned" title="${esc(p.title)}: coming soon"><span class="n">${label(i)}</span>${esc(p.short)}<small>coming soon</small></span></li>`).join('');
+    : `<li><span class="planned" title="${esc(p.title)}: coming soon"><span class="n">${label(i)}</span>${esc(p.short)}<small>coming soon</small></span></li>`)).join('');
   const here = esc(PAGES[cur].short);
   // Left rail on wide screens; sticky toggle + drawer on phone. Scrim closes the drawer.
   return `<nav class="series" aria-label="${SERIES_TITLE}: the series"><button type="button" class="series-toggle" aria-expanded="false" aria-controls="series-panel"><span class="series-toggle-icon" aria-hidden="true">☰</span><span class="series-toggle-label">Series</span><span class="series-here">${here}</span></button><div class="series-in" id="series-panel"><a class="series-title" href="index.html">${SERIES_TITLE}</a><ol>${items}</ol></div></nav><button type="button" class="series-scrim" tabindex="-1" aria-label="Close series menu"></button><script>(function(){var n=document.querySelector('nav.series'),b=n&&n.querySelector('.series-toggle'),p=n&&n.querySelector('.series-in'),s=document.querySelector('.series-scrim');if(!b||!p)return;function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',String(o));document.body.classList.toggle('series-open',o);}b.addEventListener('click',function(){set(!n.classList.contains('open'));});if(s)s.addEventListener('click',function(){set(false);});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});var a=n.querySelector('[aria-current=page]');if(a)try{a.scrollIntoView({block:'nearest'});}catch(e){}})();</script>`;
