@@ -342,7 +342,7 @@
       }
     };
     var cv = stage(fig, {
-      label: 'A log chart of terawatt-hours a year, 2024 to 2035: the IEA’s data-centre electricity, Act 2’s AI capacity turned into energy, and Act 1’s inference path',
+      label: 'A log chart of terawatt-hours a year, 2024 to 2035: the IEA’s data-centre electricity, AI capacity on trend turned into energy, and the long-run meter’s inference path',
       height: function (w) { return w < 560 ? 380 : 400; },
       draw: function (ctx, w, h) {
         var narrow = w < 560;
@@ -364,8 +364,8 @@
         line(ctx, X(2035), Y(DATA.ieaDC2035range[0]), X(2035), Y(DATA.ieaDC2035range[1]), alpha(C.ink3, 0.5), 6);
         var series = [
           { name: 'IEA: all data centres', col: C.ink2, f: iea, dash: [2, 3], from: 2024 },
-          { name: 'Act 2: AI capacity × load', col: C.blue, f: capTWh, from: 2025 },
-          { name: 'Act 1: inference, ' + st.path, col: C.red, f: function (y) { return DATA.act1[st.path][y - 2025]; }, from: 2025 }
+          { name: 'AI capacity on trend × load', col: C.blue, f: capTWh, from: 2025 },
+          { name: 'inference, ' + st.path, col: C.red, f: function (y) { return DATA.act1[st.path][y - 2025]; }, from: 2025 }
         ];
         // Act 1 band: Low to High
         ctx.beginPath();
@@ -406,16 +406,16 @@
     var r = readout(fig);
     var update = function () {
       var a2 = capTWh(2035), a1 = DATA.act1[st.path][10];
-      r.innerHTML = 'In 2025, Act 1 starts from <b>55 TWh</b> of inference; Act 2’s 31 GW of AI capacity, run at ' + pct(st.lf) + ' of its rating, is <b>' +
-        fmt(capTWh(2025)) + ' TWh</b> of all AI work, training included; the IEA’s data centres used <b>485 TWh</b>. In 2035, Act 2’s grid ceiling of 316 GW is <b>' +
-        fmt(a2) + ' TWh</b> at that load; Act 1’s ' + st.path + ' path reaches <b>' + fmt(a1) + ' TWh</b>, <b>' + pct(a1 / a2) + '</b> of it. ' +
-        (a1 < a2 ? 'Act 1 assumes a world in which inference uses part of the power Act 2 says the grid can give AI.' : 'Act 1 now asks for more than Act 2’s grid can give.');
+      r.innerHTML = 'In 2025, inference starts from <b>55 TWh</b>; the 31 GW of AI capacity, run at ' + pct(st.lf) + ' of its rating, is <b>' +
+        fmt(capTWh(2025)) + ' TWh</b> of all AI work, training included; the IEA’s data centres used <b>485 TWh</b>. In 2035, the 316 GW of trend capacity is <b>' +
+        fmt(a2) + ' TWh</b> at that load; the long-run meter’s ' + st.path + ' path reaches <b>' + fmt(a1) + ' TWh</b>, <b>' + pct(a1 / a2) + '</b> of it. ' +
+        (a1 < a2 ? 'The long-run meter assumes a world in which inference uses part of the power the trend gives AI.' : 'Inference now asks for more than the trend gives AI.');
       cv.draw();
     };
-    segmented(ctl, { label: 'Act 1 path', value: 'mid', options: [['low', 'Low'], ['mid', 'Mid'], ['high', 'High']], oninput: function (v) { st.path = v; update(); } });
+    segmented(ctl, { label: 'Inference path', value: 'mid', options: [['low', 'Low'], ['mid', 'Mid'], ['high', 'High']], oninput: function (v) { st.path = v; update(); } });
     slider(ctl, { label: 'Load: average draw as a share of rated capacity', min: 0.3, max: 0.9, value: st.lf, color: C.blue, fmt: pct, oninput: function (v) { st.lf = v; update(); } });
     update();
-    hint(fig, 'the two Acts measure different things: Act 1 counts inference energy, Act 2 counts capacity for all AI. Move the <b>load</b> and see how far apart they sit.');
+    hint(fig, 'the two lines measure different things: one counts inference energy, the other capacity for all AI. Move the <b>load</b> and see how far apart they sit.');
   };
 
   // ---------- 3. capexChain: dollars → gigawatts → terawatt-hours ----------
@@ -431,7 +431,7 @@
       return out;
     };
     var cv = stage(fig, {
-      label: 'A chain from dollars of capital spending to gigawatts of AI data centres to terawatt-hours, and the capacity path it buys to 2035 against Act 2’s 26% a year',
+      label: 'A chain from dollars of capital spending to gigawatts of AI data centres to terawatt-hours, and the capacity path it buys to 2035 against the trend’s 26% a year',
       height: function (w) { return w < 560 ? 420 : 380; },
       draw: function (ctx, w, h) {
         var narrow = w < 560, P = path();
@@ -481,7 +481,7 @@
         if (Math.abs(ya - yc) < 28) { if (ya < yc) yc = ya + 28; else ya = yc + 28; }
         var lx = narrow ? R - 2 : R + 8, al = narrow ? 'right' : 'left';
         text(ctx, fmt(a2) + ' GW', lx, ya - (narrow ? 6 : 0), { size: 12, weight: 700, color: C.ink2, align: al, halo: true });
-        if (!narrow) text(ctx, 'Act 2: 26% a year', lx, ya + 13, { size: 10.5, color: C.ink2, align: al });
+        if (!narrow) text(ctx, 'trend: 26% a year', lx, ya + 13, { size: 10.5, color: C.ink2, align: al });
         text(ctx, fmt(cp) + ' GW', lx, yc - (narrow ? 6 : 0), { size: 12, weight: 700, color: C.blue, align: al, halo: true });
         if (!narrow) text(ctx, 'what the money buys', lx, yc + 13, { size: 10.5, color: C.ink2, align: al });
         text(ctx, '31 GW, end 2025 (Epoch)', X(2025) + 8, Y(DATA.epochGW[2025]) + 16, { size: 10.5, color: C.ink2, halo: true });
@@ -492,9 +492,9 @@
     var update = function () {
       var P = path(), first = P[0].gw / DATA.epochGW[2025] - 1, end = P[P.length - 1];
       var cagr = Math.pow(end.gw / DATA.epochGW[2025], 1 / 10) - 1;
-      r.innerHTML = 'The 2026 spending adds <b>' + fmt(P[0].gw - DATA.epochGW[2025]) + ' GW</b>, <b>' + pct(first) + '</b> growth in a year against Act 2’s 26%. ' +
+      r.innerHTML = 'The 2026 spending adds <b>' + fmt(P[0].gw - DATA.epochGW[2025]) + ' GW</b>, <b>' + pct(first) + '</b> growth in a year against the trend’s 26 per cent. ' +
         (st.growth === 0 ? 'Held flat in dollars, it adds the same each year, so growth falls: ' : 'Growing ' + pct(st.growth) + ' a year, it reaches ') +
-        '<b>' + fmt(end.gw) + ' GW</b> by 2035 (' + pct(cagr) + ' a year on average), ' + (end.gw >= DATA.act2Ceiling2035 ? 'past' : 'short of') + ' Act 2’s 316 GW. By 2035 the four firms would be spending <b>$' +
+        '<b>' + fmt(end.gw) + ' GW</b> by 2035 (' + pct(cagr) + ' a year on average), ' + (end.gw >= DATA.act2Ceiling2035 ? 'past' : 'short of') + ' the trend’s 316 GW. By 2035 the four firms would be spending <b>$' +
         fmt(end.capex / 1000, 2) + ' trillion</b> a year.';
       cv.draw();
     };
@@ -502,7 +502,7 @@
     slider(ctl, { label: 'All-in cost per gigawatt', min: 25, max: 60, step: 1, value: st.perGW, color: C.violet, fmt: function (v) { return '$' + Math.round(v) + ' bn'; }, oninput: function (v) { st.perGW = v; update(); } });
     slider(ctl, { label: 'Capex growth a year after 2026', min: 0, max: 0.4, value: st.growth, color: C.red, fmt: pct, oninput: function (v) { st.growth = v; update(); } });
     update();
-    hint(fig, 'hold spending flat, then find the <b>capex growth</b> that keeps up with Act 2’s line.');
+    hint(fig, 'hold spending flat, then find the <b>capex growth</b> that keeps up with the trend line.');
   };
 
   // ---------- 4. meterSteps: the verdict meter built up one lever at a time ----------

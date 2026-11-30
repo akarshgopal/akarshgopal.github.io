@@ -28,5 +28,5 @@ export const TIMELINE = [
   { year: '2020', text: 'Scaling laws; GPT-3; Fugaku tops the TOP500', page: 'essay.html', anchor: 's12' },
   { year: '2022', text: 'Chinchilla; H100; ChatGPT', page: 'essay.html', anchor: 's12' },
   { year: '2024', text: '100,000-GPU clusters; a 1,500 MW data-centre load drops off the Virginia grid', page: 'essay.html', anchor: 's14' },
-  { year: '2025', text: 'IEA: data centres used 415 TWh in 2024', page: 'essay.html', anchor: 's14', world: true },
+  { year: '2025', text: 'IEA: data centres used about 485 TWh', page: 'essay.html', anchor: 's15', world: true },
 ];

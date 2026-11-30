@@ -6,20 +6,20 @@ import { visited } from './visited.js';
 import { subscribe } from './lean.js';
 
 const ACTS = [
-  { id: 'act1', title: 'Act 1', q: 'Will AI inference become humanity’s largest energy expenditure?',
+  { id: 'act1', title: 'The long-run meter', q: 'Will AI inference become humanity’s largest energy expenditure?',
     cols: [
       [['rules', 'Rules', 'the pattern', 'What a switch-pattern is, before we price a flip.', 'rules.html'], ['switch', 'The flip', 'the physical floor', 'What one flip costs, and why it stopped getting cheaper.', 'flip.html'], ['learn', 'A model', 'the unit', 'What a model is, and what an answer costs in operations.', 'model.html']],
       [['par', 'Parallel', 'efficiency', 'Why GPUs won: the chip that moves the fewest bytes per multiply does the most work per joule.', 'parallel.html', 'g0'], ['lang', 'Language', 'tokens', 'What one answer costs in operations.', 'language.html'], ['scale', 'Scaling', 'the Jevons effect', 'What bigger models and reasoning do to the cost of an answer.', 'scaling.html', 'T']],
       [['data', 'The data', 'examples', 'Does the supply of human examples cap how far demand can grow?', 'data.html'], ['dem', 'The demand', 'who asks', 'Counting tokens and dollars: what AI uses now, and what the money buys.', 'demand.html', 'U']],
       [['fac', 'The factory', 'where the power goes', 'Where a data centre’s power goes, how the heat leaves, and what it asks of the grid.', 'factory.html', 'cap'], ['yard', 'The yardstick', 'the bar moves', 'How big is the bar, and how fast do heating, cooling and industry grow?', 'yardstick.html', 'b']],
-      [['v1', 'The verdict', 'the ledger', 'The scenario ledger for Act 1 and Act 2.', 'verdict.html']],
+      [['v1', 'The verdict', 'the ledger', 'The scenario ledger for both meters.', 'verdict.html']],
     ],
     edges: [['rules', 'switch'], ['switch', 'par'], ['learn', 'lang'], ['lang', 'scale'], ['par', 'fac'], ['scale', 'dem'], ['data', 'dem'], ['dem', 'fac'], ['fac', 'v1'], ['yard', 'v1']] },
-  { id: 'act2', title: 'Act 2', q: 'Is orbital compute the only answer to 100× AI compute?',
+  { id: 'act2', title: 'The capacity meter', q: 'Is orbital compute the only answer to 100× AI compute?',
     cols: [
       [['need', 'Power needed', 'the arithmetic', 'A compute multiple, divided by what chips gain, is gigawatts.', 'verdict.html#act2']],
       [['grid', 'The grid', 'on the ground', 'What plugging in a city-sized, swinging load asks of the grid today.', 'factory.html#grid'], ['binds', 'What binds', 'this decade', 'Firm power, connections, chips, permits or money: what limits AI’s growth to 2030.', 'binds.html'], ['orb', 'Orbital compute', 'the claim', 'Sunlight, radiators, mass per kilowatt, and launch price.', 'orbital.html']],
-      [['v2', 'The verdict', 'only, or not?', 'The scenario ledger for Act 1 and Act 2.', 'verdict.html']],
+      [['v2', 'The verdict', 'only, or not?', 'The scenario ledger for both meters.', 'verdict.html']],
       [['star', 'Star-mind', 'coda', 'The far end of the scale, where one star is the power plant.', 'orbital.html#star']],
     ],
     edges: [['need', 'grid'], ['need', 'binds'], ['need', 'orb'], ['grid', 'v2'], ['binds', 'v2'], ['orb', 'v2'], ['v2', 'star']] },

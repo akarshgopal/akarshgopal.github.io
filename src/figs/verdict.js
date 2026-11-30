@@ -243,7 +243,7 @@ export function ceilingMeter(el) {
       text(ctx, `needs ${off ? '> ' : ''}${big(Math.min(res.P, GMAX))} GW`, xn < r - 110 ? xn + 12 : xn - 12, yN + 4, { size: 12.5, weight: 700, color: C.ink, align: xn < r - 110 ? 'left' : 'right', halo: true });
       // who can supply
       const bar = (y, a, b, col, lab) => { rrect(ctx, xs(a), y, Math.max(3, xs(b) - xs(a)), bh, 5); ctx.fillStyle = alpha(col, 0.4); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 1.5; ctx.stroke(); text(ctx, lab, xs(b) + 8 + 130 < r ? xs(b) + 8 : xs(a) - 8, y + 15, { size: 11.5, weight: 600, color: C.ink, align: xs(b) + 8 + 130 < r ? 'left' : 'right', halo: true }); };
-      bar(yG, M.B0_GW, p.terr, C.blue, `grid: up to ${num(p.terr)} GW`);
+      bar(yG, M.B0_GW, p.terr, C.blue, `grid${p.terrSet ? '' : ', on trend'}: ${num(p.terr)} GW`);
       bar(yO, p.terr, res.reach, C.red, `orbit adds ${num(res.orbitGW)} GW`);
     },
   });
@@ -266,7 +266,7 @@ export function ceilingMeter(el) {
   const paint = () => {
     res = M.actTwo(p);
     setCard(cd, { r: `Is orbit the only answer to ${big(p.Mx)}× by ${p.year}?`, v: res.v === 'UNRESOLVED' ? 'UNRESOLVED' : res.kind === 'only' ? 'YES' : 'NO', label: res.v === 'UNRESOLVED' ? 'UNRESOLVED' : res.kind === 'only' ? 'YES' : 'NO', desc: `${KIND[res.kind]}.${res.v === 'UNRESOLVED' ? ' (Close call: within 2× of a limit.)' : ''}` });
-    ro.innerHTML = `${big(p.Mx)}× the compute, with chips <b>${big(res.E)}×</b> more efficient by ${p.year}, needs <b>${big(res.P)} GW</b> (${(res.P / M.B0_GW).toFixed(res.P / M.B0_GW < 10 ? 1 : 0)}× today’s ${M.B0_GW.toFixed(0)} GW). The grid ceiling is ${num(p.terr)} GW; ${num(p.launches)} launches a year from ${M.FIRST_BULK_LAUNCH} keep ${num(res.orbitGW)} GW flying (${p.kgkw} kg per kW; satellites retire after ${Math.round(p.life)} years).`;
+    ro.innerHTML = `${big(p.Mx)}× the compute, with chips <b>${big(res.E)}×</b> more efficient by ${p.year}, needs <b>${big(res.P)} GW</b> (${(res.P / M.B0_GW).toFixed(res.P / M.B0_GW < 10 ? 1 : 0)}× today’s ${M.B0_GW.toFixed(0)} GW). Grid capacity for AI${p.terrSet ? '' : ', on trend,'} is ${num(p.terr)} GW; ${num(p.launches)} launches a year from ${M.FIRST_BULK_LAUNCH} keep ${num(res.orbitGW)} GW flying (${p.kgkw} kg per kW; satellites retire after ${Math.round(p.life)} years).`;
     publish('act2', { P: res.P });
     fig.invalidate();
     bus.dispatchEvent(new CustomEvent('kg', { detail: { kgkw: p.kgkw, from: 'ceil' } }));
