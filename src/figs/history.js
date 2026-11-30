@@ -2,9 +2,17 @@ import { Fig } from '../lib/fig.js';
 import { C, alpha, lighten, darken, mix } from '../lib/colors.js';
 import { text, rrect, line, circle, arrow, clamp, lerp, axes, pathLine, tag, measure, scale } from '../lib/draw.js';
 import { controls, slider, segmented, button, readout } from '../lib/ui.js';
+import { USBILL } from '../lib/usbilldata.js';
 
 // Anchors from the cheapness dossier (HSUS / Penn State / EIA AER 8.10 / EIA EPM 5.3)
 const REAL2002 = [[1892, 515], [1970, 9.7]]; // ¢/kWh in 2002 dollars, residential
+// The real price after 1970: essay 9's series (EIA/AER residential price deflated by CPI-U, scripts/make_us_bill_data.py),
+// chained to the Epoch value at 1970, so it is in 2002 dollars whatever its own base year. Unchained, in 2002 dollars,
+// it gives 10.2¢ for 1970, 5 per cent above Epoch's 9.7¢.
+const REAL_LATE = (() => {
+  const k = 9.7 / USBILL.find(d => d.y === 1970).real;
+  return USBILL.filter(d => d.y >= 1970).map(d => [d.y, d.real * k]);
+})();
 const NOMINAL = [[1902, 16.2], [1973, 2.45], [1974, 3.1], [1980, 5.4], [2016, 12.55], [2019, 13.01], [2021, 13.66], [2022, 15.04], [2023, 16.0], [2024, 16.48], [2025, 17.23]];
 const LANES = [
   { id: 'physics', name: 'Physics', col: C.hot },
@@ -15,7 +23,7 @@ const LANES = [
 const EVENTS = [
   { y: 1882, lane: 'scale', t: 'Pearl Street', d: 'Edison’s first central station in Manhattan: DC, a few hundred customers, a walkable service area.' },
   { y: 1925, lane: 'physics', t: '~315 °C steam', d: 'Typical US steam inlet temperatures in the 1920s were around 600 °F (≈315 °C). Hotter steam means a higher Carnot ceiling.' },
-  { y: 1949, lane: 'scale', t: 'Demand +7¾%/yr', d: 'From 1949 to 1973 US electricity demand grew roughly 7¾% a year — doubling about every nine years — so every new plant could be bigger than the last, and the wires carried ever more power.' },
+  { y: 1951, lane: 'scale', t: 'Sales +8%/yr', d: 'From 1951 to 1973 the power sold by US investor-owned utilities grew about 8% a year, doubling about every nine years, so every new plant could be bigger than the last, and the wires carried ever more power.' },
   { y: 1962, lane: 'physics', t: '538–600 °C plateau', d: 'By the 1960s inlet temperatures reached ~1,000–1,100 °F (538–600 °C) and stalled: the steels of the day could not take more heat without creep and corrosion.' },
   { y: 1968, lane: 'scale', t: 'Units > 1,000 MW', d: 'Units pushed past ~1,000 MW ran into reliability, construction and maintenance problems; the economies of scale that had paid for much of the price cuts reversed (Hirsh’s “technological stasis”).' },
   { y: 1970, lane: 'inst', t: 'Clean Air Act', d: 'The 1970 Clean Air Act and its follow-ons required controls such as scrubbers — about 15% added to coal unit capital cost; with cooling towers about 20% (Joskow & Rose).' },
@@ -27,7 +35,7 @@ const EVENTS = [
   { y: 1987, lane: 'fuel', t: 'FUA repealed', d: 'Repeal of the Fuel Use Act re-opened gas for power generation; combined-cycle gas turbines arrived in the 1990s.' },
   { y: 1992, lane: 'inst', t: 'EPAct 1992', d: 'The Energy Policy Act opened wholesale competition; organised markets such as PJM grew from here.' },
   { y: 2008, lane: 'fuel', t: 'Shale gas', d: 'Shale gas pushed US gas prices down for a decade, and with them the marginal price of power.' },
-  { y: 2010, lane: 'physics', t: 'Solar learning curve', d: 'Solar module and project costs fell steeply; world-average solar LCOE fell from about $408/MWh in 2010 to about $43/MWh in 2025 (IRENA via OWID).' },
+  { y: 2010, lane: 'physics', t: 'Solar learning curve', d: 'Solar module and project costs fell steeply; world-average solar LCOE fell from about $408/MWh in 2010 to about $44/MWh in 2025 (IRENA via OWID).' },
   { y: 2022, lane: 'fuel', t: 'Gas crisis', d: 'Europe’s gas shock pushed German day-ahead prices to an August 2022 monthly average of €464/MWh.' },
 ];
 export function historyChart(el) {
@@ -51,8 +59,9 @@ export function historyChart(el) {
       const [a, b] = REAL2002; pathLine(ctx, [[sx(a[0]), sy(ly(a[1]))], [sx(b[0]), sy(ly(b[1]))]], C.ink, 2.4);
       REAL2002.forEach(([y, v]) => circle(ctx, sx(y), sy(ly(v)), 4, C.ink));
       text(ctx, 'real price (2002 $), falling ~5% a year', sx(1928), sy(ly(515 / Math.pow(1.05, 36) * 1.8)), { size: 11, color: C.ink, weight: 600, halo: true });
-      // the trend carried on to 1973 only: no real-price series after 1970 is in the project, so later years show nominal prices alone
-      pathLine(ctx, [[sx(1970), sy(ly(9.7))], [sx(1973), sy(ly(9.7 / Math.pow(1.05, 3)))]], alpha(C.ink, 0.45), 1.5, [4, 4]);
+      // after 1970: the measured real price, year by year (essay 9's series, chained at 1970)
+      pathLine(ctx, REAL_LATE.map(([y, v]) => [sx(y), sy(ly(v))]), C.ink, 1.8);
+      for (const yr of [1983, 2000]) { const v = REAL_LATE.find(d => d[0] === yr)[1]; circle(ctx, sx(yr), sy(ly(v)), 3, C.ink); text(ctx, yr, sx(yr), sy(ly(v)) - 8, { size: 10, color: C.ink2, align: 'center', halo: true }); }
       // nominal
       NOMINAL.forEach(([y, v], i) => { circle(ctx, sx(y), sy(ly(v)), 3.5, '#fff', C.price, 2); });
       pathLine(ctx, NOMINAL.slice(1, 4).map(([y, v]) => [sx(y), sy(ly(v))]), alpha(C.price, 0.6), 1.4, [3, 3]);
