@@ -21,6 +21,22 @@ for (const m of FIG_ORDER) for (const k of figmap[m].names) {
   const name = m === 'xfmr' && k === 'threePhase' ? 'vectorGroups' : k; // "threePhase" is the generator's figure
   owner[name] = [m, figmap[m].exp, k];
 }
+// figureSource(module, key): where the figure that module's registry calls `key` is defined, as { file, name }.
+// Follows `key` or `key: ident` in the registry object to `import { a as ident } from './file.js'`, or to an exported
+// declaration in the module itself. Returns null for an inline wrapper (`key: el => ...`).
+const srcCache = {};
+function figureSource(m, k) {
+  const s = srcCache[m] ??= readFileSync(`src/figs/${m}.js`, 'utf8');
+  const reg = s.match(/export const (?:MAIN_FIGS|FIGS)\s*=\s*\{([\s\S]*?)\};?\s*$/m);
+  if (!reg) return null;
+  const ent = reg[1].match(new RegExp(`(?:^|[\\s,{])${k}\\s*(?::\\s*([A-Za-z_$][\\w$]*))?\\s*(?=,|$)`, 'm'));
+  if (!ent) return null;
+  const id = ent[1] || k;
+  for (const [, list, file] of s.matchAll(/import\s*\{([^}]*)\}\s*from\s*'\.\/([\w/-]+)\.js'/g))
+    for (const part of list.split(',')) { const [a, b] = part.trim().split(/\s+as\s+/); if ((b || a) === id) return { file, name: a }; }
+  if (new RegExp(`export\\s+(?:function|const|let)\\s+${id}\\b`).test(s)) return { file: m, name: id };
+  return null;
+}
 const ENTRY = '.build/entries';
 rmSync('.build', { recursive: true, force: true });
 mkdirSync(ENTRY, { recursive: true });
@@ -30,11 +46,19 @@ const pageEntries = PAGES.map(p => {
   const orphan = all.filter(n => !owner[n] && n !== 'hero3d');
   if (orphan.length) throw new Error(`${p.file}: no module provides ${orphan.join(', ')}; add its module to FIG_ORDER`);
   const names = all.filter(n => owner[n]);
-  const mods = [...new Set(names.map(n => owner[n][0]))];
-  const imp = mods.map((m, i) => `import { ${figmap[m].exp} as m${i} } from ${JSON.stringify(resolve(`src/figs/${m}.js`))};`).join('\n');
-  const figs = names.map(n => { const [m, , k] = owner[n]; return `${JSON.stringify(n)}: m${mods.indexOf(m)}[${JSON.stringify(k)}]`; }).join(',\n  ');
+  // Import each figure by name from the module that defines it (figureSource), so esbuild leaves out every figure the
+  // page does not show. Only figures defined by an inline wrapper fall back to their module's registry object.
+  const lines = [], figs = [], objs = new Map();
+  names.forEach((n, i) => {
+    const [m, exp, k] = owner[n];
+    const src = figureSource(m, k);
+    if (src) { lines.push(`import { ${src.name} as f${i} } from ${JSON.stringify(resolve(`src/figs/${src.file}.js`))};`); figs.push(`${JSON.stringify(n)}: f${i}`); return; }
+    if (!objs.has(m)) { objs.set(m, `m${objs.size}`); lines.push(`import { ${exp} as ${objs.get(m)} } from ${JSON.stringify(resolve(`src/figs/${m}.js`))};`); }
+    figs.push(`${JSON.stringify(n)}: ${objs.get(m)}[${JSON.stringify(k)}]`);
+  });
+  const imp = lines.join('\n');
   const base = p.file.replace(/\.html$/, '');
-  writeFileSync(`${ENTRY}/${base}.js`, `import { boot } from ${JSON.stringify(resolve('src/lib/boot.js'))};\n${imp}\nboot({\n  ${figs}\n});\n`);
+  writeFileSync(`${ENTRY}/${base}.js`, `import { boot } from ${JSON.stringify(resolve('src/lib/boot.js'))};\n${imp}\nboot({\n  ${figs.join(',\n  ')}\n});\n`);
   return `${ENTRY}/${base}.js`;
 });
 await build({ bundle: true, minify: true, format: 'esm', splitting: true, target: ['es2020'], legalComments: 'eof',
