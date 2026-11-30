@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="style.css?v=19b66744">
 <script>(function(){var m={"fig-gridForming":"balancing.html#fig-gridForming","grid-forming":"balancing.html#grid-forming","fig-curtailment":"transmission.html#fig-redispatch","fig-bladeElement":"utility-renewables.html#wind-physics","fig-seasonMix":"utility-renewables.html#system-integration","fig-seasonDay":"utility-renewables.html#system-integration","wind-world":"utility-renewables.html#auctions-world"};var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();</script>
 <link rel="alternate" type="application/rss+xml" title="Why Did Electricity Stop Getting Cheaper?" href="feed.xml">
-<meta property="article:modified_time" content="2026-11-17">
+<meta property="article:modified_time" content="2026-11-30">
 <link rel="canonical" href="https://akarshgopal.github.io/blog/electricity/utility-renewables.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Why Did Electricity Stop Getting Cheaper?">
@@ -29,7 +29,7 @@
 <article>
 <header class="top">
 <h1>Wind and the Fleet: Building It, Running It, and What It Is Worth</h1>
-<p class="byline">Essay 7 of 9 · by Akarsh Gopal · October 2026 · updated <time datetime="2026-11-17">17 November 2026</time></p>
+<p class="byline">Essay 7 of 9 · by Akarsh Gopal · October 2026 · updated <time datetime="2026-11-30">30 November 2026</time></p>
 </header>
 
 <div class="brief" role="note" aria-label="In brief"><p><b>In brief.</b> Wind is the other half of the new fleet: how much a turbine can take from the wind, why some fleets run harder than others, and what wind and sun are worth once there is a lot of them.</p><p><b>The surprise.</b> Raise interest rates from 2 to 5 per cent and the cost of each megawatt-hour from a wind farm rises by roughly 30 per cent, with no change in the wind.</p></div>
@@ -202,7 +202,7 @@
 <li id="n16">Regulation (EU) 2024/1747 amending the electricity market design: direct price-support schemes for new investments in wind, solar and certain other technologies to take the form of two-sided contracts for difference from 1 July 2027.</li>
 <li id="n17">Capture-rate figure: an earlier version also showed Spain; it is omitted because no openly licensed hourly generation series for Spain could be retrieved. Red Eléctrica’s public API serves generation by technology only at daily resolution, and its hourly ESIOS service and the ENTSO-E Transparency Platform require a registered token.</li>
 <li id="n18">Re-pricing model: our own construction from the SMARD 2025 hourly series in note 13. Residual load is grid load minus wind and solar; the price curve is the median day-ahead price in each 2 GW band with at least 20 hours, made non-decreasing, and held flat beyond the observed range. With 2025’s actual solar it gives a capture rate of 57% and 585 hours below zero, against the real 52% and 573; at 2019’s solar share it gives 92%, against the real 93%. Everything other than solar is held as in 2025. Batteries in the figure are an assumption: two-hour, 85% round trip, one cycle a day. It ignores how plants, imports and storage would adapt to a different solar fleet.</li>
-<li id="n19">Hourly day-ahead prices (DE-AT-LU to September 2018, DE-LU after) and solar generation: Bundesnetzagentur, <a href="https://www.smard.de/en/downloadcenter/download-market-data/">SMARD</a> market data, CC BY 4.0 (<code>scripts/fetch_smard.py</code>, <code>scripts/smard_compute.py</code>). Cross-check against the official solar market values (“Marktwert Solar”) published by the German transmission operators at <a href="https://www.netztransparenz.de/">netztransparenz.de</a>: e.g. 2024 solar 46.48 €/MWh computed vs 46.24 official; 2025 46.07 vs 45.08. Computed solar values match the official monthly market values within about 2%; hours are German clock time. Capture rates through the 2010s: 92–99%. The text’s 2025 values (about €46 and €89/MWh) are converted at US$1.130/€ (ECB 2025). SMARD reports net generation fed into the grid (73.8 TWh of solar in 2025); Ember’s 90 TWh (note 11) also includes self-consumed rooftop output.</li>
+<li id="n19">Hourly day-ahead prices (DE-AT-LU to September 2018, DE-LU after) and solar generation: Bundesnetzagentur, <a href="https://www.smard.de/en/downloadcenter/download-market-data/">SMARD</a> market data, CC BY 4.0 (<code>scripts/fetch_smard.py</code>, <code>scripts/smard_compute.py</code>). Cross-check against the official solar market values (“Marktwert Solar”) published by the German transmission operators at <a href="https://www.netztransparenz.de/">netztransparenz.de</a>: e.g. 2024 solar 46.48 €/MWh computed vs 46.24 official; 2025 46.07 vs 45.08. Computed solar values match the official monthly market values within about 2%; hours are German clock time. Capture rates through the 2010s: 92–99%. The text’s 2025 values (about €46 and €89/MWh) are converted at US$1.130/€ (ECB 2025). SMARD reports net generation fed into the grid (73.8 TWh of solar in 2025); Ember’s 90 TWh (note 1) also includes self-consumed rooftop output.</li>
 <li id="n20">Berkeley Lab, <a href="https://eta-publications.lbl.gov/sites/default/files/rewep-2024update_tech-brief_20240429.pdf"><i>Renewables and Wholesale Electricity Prices (ReWEP), 2024 update</i></a>, technical brief, Figure 3.</li>
 <li id="n21">Ministry of New and Renewable Energy, India: state-wise installed wind capacity (<a href="https://cdnbbsr.s3waas.gov.in/s3716e1b8c6cd17b771da77391355749f3/uploads/2026/04/20260408192373680.pdf">as on 31 March 2026</a>: Gujarat 15,642 MW and Tamil Nadu 12,147 MW of 56,095 MW, 49.5 per cent); National Wind–Solar Hybrid Policy (2018); Solar Energy Corporation of India tenders for wind–solar hybrid, round-the-clock and “firm and dispatchable” renewable power.</li>
 <li id="n22">European Commission Joint Research Centre, <a href="https://re.jrc.ec.europa.eu/pvg_tools/en/">PVGIS 5.3</a>, hourly series for 2023, Seville (37.4°N, 6.0°W), horizontal single-axis tracker, crystalline silicon, 14% system losses.</li>
@@ -211,6 +211,6 @@
 <nav class="pager" aria-label="Previous and next in the series"><a class="prev" href="solar-pv.html"><small>← Previous</small>Solar: The Engine Restarts</a><a class="next" href="price.html"><small>Next →</small>What a Kilowatt-Hour Costs: Plants, Capital and the Bill</a></nav>
 </article>
 </main>
-<script type="module" src="js/utility-renewables.js?v=5b078730"></script>
+<script type="module" src="js/utility-renewables.js?v=caf2ce12"></script>
 </body>
 </html>
