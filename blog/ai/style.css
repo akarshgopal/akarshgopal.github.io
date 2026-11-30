@@ -171,6 +171,7 @@ nav.series li a.planned { color: var(--ink3); }
 nav.series li a small, nav.series li span.planned small { font-size: 0.78em; color: var(--ink3); margin-left: 2px; }
 nav.series li a[aria-current=page] small { color: #cfcac0; }
 nav.series li span.planned { cursor: default; }
+nav.series li.series-group { font-size: 0.74em; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink3); padding: 10px 0 2px; }
 nav.series li span.planned small { font-style: italic; }
 .series-scrim { display: none; }
 
