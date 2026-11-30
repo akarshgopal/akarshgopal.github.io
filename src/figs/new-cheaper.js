@@ -73,7 +73,7 @@ export function electricityUse(el) {
 // A still of the century of US prices for the landing page; the full figure is historyChart (essay 1).
 // Same anchors as historyChart in history.js (HSUS, EIA): real ¢/kWh in 2002 dollars, then nominal ¢/kWh.
 const REAL2002 = [[1892, 515], [1970, 9.7]];
-const NOMINAL = [[1902, 16.2], [1973, 2.45], [1974, 3.1], [1980, 5.4], [2016, 12.55], [2019, 13.01], [2021, 13.66], [2022, 15.04], [2023, 16.0], [2024, 16.48], [2025, 17.3]];
+const NOMINAL = [[1902, 16.2], [1973, 2.45], [1974, 3.1], [1980, 5.4], [2016, 12.55], [2019, 13.01], [2021, 13.66], [2022, 15.04], [2023, 16.0], [2024, 16.48], [2025, 17.23]];
 export function centuryTeaser(el) {
   new Fig(el, {
     label: 'US residential electricity prices since 1892 on a log scale: the real price falls steadily until about 1970, and nominal prices rise after 1973',
@@ -98,7 +98,7 @@ export function centuryTeaser(el) {
       NOMINAL.forEach(([y, v]) => circle(ctx, sx(y), sy(ly(v)), 3.2, '#fff', C.price, 2));
       text(ctx, 'nominal', sx(1902) + 8, sy(ly(16.2)) - 7, { size: 11, color: C.price, weight: 600, halo: true });
       text(ctx, '1973', sx(1973) - 6, sy(ly(2.45)) + 15, { size: 10.5, color: C.price, weight: 600, align: 'right', halo: true });
-      text(ctx, '2025: 17.3¢', sx(2025), sy(ly(17.3)) - 9, { size: 10.5, color: C.price, weight: 600, align: 'right', halo: true });
+      text(ctx, '2025: 17.2¢', sx(2025), sy(ly(17.23)) - 9, { size: 10.5, color: C.price, weight: 600, align: 'right', halo: true });
     },
   });
 }

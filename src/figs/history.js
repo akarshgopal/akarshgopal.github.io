@@ -5,7 +5,7 @@ import { controls, slider, segmented, button, readout } from '../lib/ui.js';
 
 // Anchors from the cheapness dossier (HSUS / Penn State / EIA AER 8.10 / EIA EPM 5.3)
 const REAL2002 = [[1892, 515], [1970, 9.7]]; // ¢/kWh in 2002 dollars, residential
-const NOMINAL = [[1902, 16.2], [1973, 2.45], [1974, 3.1], [1980, 5.4], [2016, 12.55], [2019, 13.01], [2021, 13.66], [2022, 15.04], [2023, 16.0], [2024, 16.48], [2025, 17.3]];
+const NOMINAL = [[1902, 16.2], [1973, 2.45], [1974, 3.1], [1980, 5.4], [2016, 12.55], [2019, 13.01], [2021, 13.66], [2022, 15.04], [2023, 16.0], [2024, 16.48], [2025, 17.23]];
 const LANES = [
   { id: 'physics', name: 'Physics', col: C.hot },
   { id: 'scale', name: 'Scale & demand', col: C.wind },
@@ -59,7 +59,7 @@ export function historyChart(el) {
       pathLine(ctx, NOMINAL.slice(4).map(([y, v]) => [sx(y), sy(ly(v))]), alpha(C.price, 0.6), 1.4, [3, 3]);
       text(ctx, 'nominal', sx(1902) + 8, sy(ly(16.2)) - 6, { size: 11, color: C.price, weight: 600, halo: true });
       text(ctx, '1973: 2.5¢', sx(1973) - 6, sy(ly(2.45)) + 16, { size: 10.5, color: C.price, weight: 600, align: 'right', halo: true });
-      text(ctx, '2025: 17.3¢', sx(2025), sy(ly(17.3)) - 9, { size: 10.5, color: C.price, weight: 600, align: 'right', halo: true });
+      text(ctx, '2025: 17.2¢', sx(2025), sy(ly(17.23)) - 9, { size: 10.5, color: C.price, weight: 600, align: 'right', halo: true });
       // lanes
       const lt = box.b + 34, lh = narrow ? 40 : 46;
       LANES.forEach((L, i) => {
