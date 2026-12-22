@@ -7,13 +7,13 @@ export const PAGES = [
   // The essay: the whole argument in one sitting; the pages after it are its deep dives
   { file: 'essay.html',      short: 'The essay',     title: 'From Switch to Supercluster: Can the Grid Keep Up?', status: 'live', updated: '2026-11-30' },
   // The near term: what AI uses and buys, where the power goes, what binds to 2030
-  { file: 'demand.html',     short: 'The demand',    title: 'The Demand: Who Asks, How Often?', status: 'live', updated: '2026-11-30' },
+  { file: 'demand.html',     short: 'The demand',    title: 'The Demand: Who Asks, How Often?', status: 'live', updated: '2026-12-22' },
   { file: 'factory.html',    short: 'The factory',   title: 'The AI Factory: Chips, Cooling and the Grid', status: 'live', updated: '2026-11-30' },
   { file: 'binds.html',      short: 'What binds',    title: 'What Binds, 2026–30: Chips, Power, Permits or Money?', status: 'live', updated: '2026-11-30' },
   // The long run: the bars, orbit, and the ledger
-  { file: 'yardstick.html',  short: 'The yardstick', title: 'The Yardstick: How Big Is the Bar?', status: 'live', updated: '2026-11-30' },
+  { file: 'yardstick.html',  short: 'The yardstick', title: 'The Yardstick: How Big Is the Bar?', status: 'live', updated: '2026-12-22' },
   { file: 'orbital.html',    short: 'Orbital',       title: 'Orbital Compute: Is Space the Only Answer?', status: 'live', updated: '2026-11-30' },
-  { file: 'verdict.html',    short: 'The verdict',   title: 'The Verdict: What the Ledger Says', status: 'live', updated: '2026-11-30' },
+  { file: 'verdict.html',    short: 'The verdict',   title: 'The Verdict: What the Ledger Says', status: 'live', updated: '2026-12-22' },
   // Background: how computers and AI work (group starts the nav's Background section)
   { file: 'rules.html',      short: 'Rules',         title: 'Rules: Switch, Gate, Adder, Program', group: 'Background', status: 'live', updated: '2026-11-30' },
   { file: 'flip.html',       short: 'The flip',      title: 'The Price of a Flip', status: 'live', updated: '2026-11-30' },
